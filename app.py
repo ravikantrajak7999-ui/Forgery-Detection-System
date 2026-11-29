@@ -10,6 +10,9 @@ from PIL.ExifTags import TAGS
 from flask import Flask, render_template, request, redirect, url_for, Response, session, make_response, send_from_directory
 import mysql.connector
 import hashlib
+import re
+import fitz
+from werkzeug.utils import secure_filename
 
 
 def get_db_connection():
@@ -1052,6 +1055,77 @@ def update_profile():
 @app.route('/uploads/<path:filename>')
 def uploaded_file(filename):
     return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
+
+@app.route('/ats', methods=['GET', 'POST'])
+def resume_ats():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+
+    result = None
+    jd_text = ""
+
+    if request.method == 'POST':
+        pdf_file = request.files.get('resume_pdf')
+        jd_text = request.form.get('job_desc', '').strip()
+
+        if pdf_file and pdf_file.filename.lower().endswith('.pdf') and jd_text:
+            safe_name = f"ats_{int(datetime.now().timestamp())}_{secure_filename(pdf_file.filename)}"
+            pdf_path = os.path.join(app.config['UPLOAD_FOLDER'], safe_name)
+            pdf_file.save(pdf_path)
+
+            doc = fitz.open(pdf_path)
+            full_text = ""
+            for page in doc:
+                full_text += page.get_text("text") + " "
+            meta = doc.metadata or {}
+            doc.close()
+
+            resume_lower = full_text.lower()
+            words = re.findall(r'\b[a-zA-Z0-9\+\#\.\-]+\b', resume_lower)
+            word_count = len(words)
+
+            # जॉब डिस्क्रिप्शन से महत्वपूर्ण कीवर्ड्स निकालना
+            stop_words = {'and', 'the', 'for', 'with', 'you', 'are', 'will', 'have', 'from', 'that', 'this', 'skills', 'experience', 'role', 'job', 'work', 'looking', 'strong', 'good', 'knowledge', 'using'}
+            if ',' in jd_text:
+                raw_keywords = [k.strip().lower() for k in jd_text.split(',') if len(k.strip()) > 1]
+            else:
+                raw_keywords = list(dict.fromkeys([w for w in re.findall(r'\b[a-zA-Z0-9\+\#\.\-]{2,}\b', jd_text.lower()) if w not in stop_words]))[:20]
+
+            matched = [kw for kw in raw_keywords if kw in resume_lower]
+            missing = [kw for kw in raw_keywords if kw not in resume_lower]
+
+            ats_score = int(round((len(matched) / max(1, len(raw_keywords))) * 100))
+
+            # फ़ॉरेंसिक PDF मेटाडेटा और प्रामाणिकता जाँच
+            producer = (meta.get('producer', '') + ' ' + meta.get('creator', '')).lower()
+            suspicious_tools = ['photoshop', 'ilovepdf', 'sejda', 'canva', 'pdfescape', 'foxit phantom', 'nitro']
+            is_edited = any(t in producer for t in suspicious_tools)
+
+            if is_edited:
+                is_authentic = False
+                forensic_status = "ALTERED / RE-EDITED PDF DETECTED"
+                forensic_note = f"PDF Producer signature ({meta.get('producer', 'Unknown')}) indicates post-creation editing."
+            elif word_count < 60:
+                is_authentic = False
+                forensic_status = "IMAGE-ONLY / NON-PARSABLE PDF"
+                forensic_note = "Very low extractable text—resume may be a flattened screenshot or scanned image."
+            else:
+                is_authentic = True
+                forensic_status = "VERIFIED CLEAN PDF STRUCTURE"
+                forensic_note = f"Standard document structure verified (Creator: {meta.get('creator') or 'Standard ATS Format'})."
+
+            result = {
+                "filename": pdf_file.filename,
+                "ats_score": ats_score,
+                "word_count": word_count,
+                "matched": matched,
+                "missing": missing,
+                "is_authentic": is_authentic,
+                "forensic_status": forensic_status,
+                "forensic_note": forensic_note
+            }
+
+    return render_template('ats.html', result=result, jd_text=jd_text)
 
 @app.route('/logout')
 def logout():

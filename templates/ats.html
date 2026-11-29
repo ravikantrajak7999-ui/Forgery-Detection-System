@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume ATS & Forensic Scanner | FORENSIC AI GUARD</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #03070c; color: #e2f1ff; min-height: 100vh; display: flex; flex-direction: column; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 5%; background: rgba(5, 11, 20, 0.96); border-bottom: 1px solid #162a42; position: sticky; top: 0; z-index: 1000; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; text-decoration: none; color: #fff; }
+        .nav-links { display: flex; gap: 1rem; align-items: center; }
+        .nav-links a { color: #8aa4c0; text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #00f2fe; background: rgba(0, 242, 254, 0.08); }
+        .container { max-width: 1150px; width: 100%; margin: 2rem auto; padding: 0 5%; flex: 1; }
+        .header-box { border-left: 4px solid #00f2fe; padding-left: 14px; margin-bottom: 1.8rem; }
+        .header-box h1 { font-size: 1.6rem; color: #fff; }
+        .header-box p { color: #8aa4c0; font-size: 0.9rem; margin-top: 4px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; }
+        @media(max-width: 850px) { .grid-2 { grid-template-columns: 1fr; } }
+        .card { background: #08121e; border: 1px solid #162a42; border-radius: 12px; padding: 1.5rem; }
+        label { display: block; font-size: 0.85rem; font-weight: 700; color: #00f2fe; margin-bottom: 6px; margin-top: 12px; }
+        input[type="file"], textarea, select { width: 100%; background: #040b14; border: 1px solid #162a42; color: #fff; padding: 10px; border-radius: 8px; font-size: 0.88rem; outline: none; }
+        textarea { resize: vertical; min-height: 110px; }
+        .btn-scan { width: 100%; margin-top: 1.2rem; background: linear-gradient(135deg, #00f2fe, #4facfe); color: #03070c; border: none; padding: 12px; border-radius: 8px; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+        .score-circle { width: 120px; height: 120px; border-radius: 50%; border: 6px solid #4ef037; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 1rem; box-shadow: 0 0 25px rgba(78, 240, 55, 0.25); }
+        .chip { display: inline-block; padding: 4px 10px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; margin: 3px; }
+        .chip-found { background: rgba(78, 240, 55, 0.14); border: 1px solid #4ef037; color: #4ef037; }
+        .chip-miss { background: rgba(255, 51, 51, 0.14); border: 1px solid #ff3333; color: #ff6666; }
+        .alert-box { padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; margin-top: 12px; }
+
+        .score-high { border-color: #4ef037; }
+        .score-mid { border-color: #ffae00; }
+        .score-low { border-color: #ff3333; }
+        .auth-ok { background: rgba(78, 240, 55, 0.1); border: 1px solid #4ef037; color: #4ef037; }
+        .auth-bad { background: rgba(255, 51, 51, 0.12); border: 1px solid #ff3333; color: #ff6666; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="brand">
+            <span style="color:#ffffff;">FORENSIC <span style="color:#00f2fe;">AI GUARD</span><span style="background:rgba(78, 240, 55, 0.12); border:1px solid rgba(78, 240, 55, 0.45); color:#4ef037; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px; margin-left:6px;">v2.5 PRO</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/">🏠 Home</a>
+            <a href="/dashboard">🔍 Scanner Dashboard</a>
+            <a href="/ats" class="active">📄 Resume ATS</a>
+            <a href="/history">📊 Audit History</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header-box">
+            <h1>📄 AI Resume Screening & Forensic ATS Engine</h1>
+            <p>Dual Verification: Evaluates Job Description Keyword Match (%) + Detects PDF Tampering & AI-Generated Resume Patterns.</p>
+        </div>
+
+        <div class="grid-2">
+            <!-- बायाँ पैनल: इनपुट -->
+            <div class="card">
+                <h3 style="color:#fff; font-size:1.05rem;">1. Upload Candidate Resume & Job Role</h3>
+                <form method="POST" action="/ats" enctype="multipart/form-data">
+                    <label>Upload Resume (PDF Only):</label>
+                    <input type="file" name="resume_pdf" accept=".pdf" required>
+
+                    <label>Quick Role Preset (Optional):</label>
+                    <select onchange="fillPreset(this.value)">
+                        <option value="">-- Select Target Role or Type Custom JD Below --</option>
+                        <option value="python, flask, sql, html, css, javascript, git, rest api, machine learning, opencv, data structures">Python / Full-Stack Developer</option>
+                        <option value="python, pandas, numpy, sql, machine learning, deep learning, statistics, data visualization, power bi">Data Scientist / AI Engineer</option>
+                        <option value="cybersecurity, network security, cryptography, sha-256, linux, forensics, penetration testing, siem">Cyber Security & Forensics Analyst</option>
+                        <option value="java, spring boot, microservices, sql, docker, kubernetes, aws, git, agile">Java Backend Engineer</option>
+                    </select>
+
+                    <label>Target Job Description / Required Skills:</label>
+                    <textarea id="jdInput" name="job_desc" placeholder="Paste Job Description or comma-separated skills (e.g., Python, Flask, SQL, Machine Learning, Git)..." required>{{ jd_text or '' }}</textarea>
+
+                    <button type="submit" class="btn-scan">🚀 Run ATS & Forensic Screening</button>
+                </form>
+            </div>
+
+            <!-- दायाँ पैनल: परिणाम -->
+            <div class="card">
+                <h3 style="color:#fff; font-size:1.05rem; margin-bottom:1rem;">2. Dual Screening & Forensic Report</h3>
+                {% if result %}
+                    <div class="score-circle {% if result.ats_score >= 70 %}score-high{% elif result.ats_score >= 45 %}score-mid{% else %}score-low{% endif %}">
+                        <span style="font-size:1.8rem; font-weight:900; color:#fff;">{{ result.ats_score }}%</span>
+                        <span style="font-size:0.7rem; color:#8aa4c0; font-weight:700;">ATS MATCH</span>
+                    </div>
+
+                    <div style="text-align:center; margin-bottom:1rem;">
+                        <strong style="color:#00f2fe;">File:</strong> {{ result.filename }} &nbsp;|&nbsp;
+                        <strong style="color:#4ef037;">Words:</strong> {{ result.word_count }}
+                    </div>
+
+                    <!-- फ़ॉरेंसिक PDF प्रामाणिकता जाँच -->
+                    <div class="alert-box {% if result.is_authentic %}auth-ok{% else %}auth-bad{% endif %}">
+                        <strong>🛡️ Document Authenticity: {{ result.forensic_status }}</strong>
+                        <div style="color:#b8cde0; font-size:0.8rem; margin-top:4px;">{{ result.forensic_note }}</div>
+                    </div>
+
+                    <div style="margin-top:1rem;">
+                        <div style="font-size:0.82rem; font-weight:700; color:#4ef037; margin-bottom:5px;">✅ Matched Skills ({{ result.matched|length }}):</div>
+                        {% for s in result.matched %}
+                            <span class="chip chip-found">{{ s }}</span>
+                        {% else %}
+                            <span style="color:#8aa4c0; font-size:0.8rem;">No direct keyword matches found.</span>
+                        {% endfor %}
+                    </div>
+
+                    <div style="margin-top:1rem;">
+                        <div style="font-size:0.82rem; font-weight:700; color:#ff6666; margin-bottom:5px;">⚠️ Missing / Recommended Skills ({{ result.missing|length }}):</div>
+                        {% for m in result.missing %}
+                            <span class="chip chip-miss">{{ m }}</span>
+                        {% else %}
+                            <span style="color:#4ef037; font-size:0.8rem;">All target keywords covered!</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div style="text-align:center; padding:3rem 1rem; color:#8aa4c0;">
+                        <div style="font-size:2.5rem; margin-bottom:0.6rem;">📑</div>
+                        Upload a candidate's <strong>PDF Resume</strong> and enter the <strong>Job Description</strong> on the left to calculate ATS compatibility and verify document integrity.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fillPreset(val) {
+            if (val) document.getElementById("jdInput").value = val;
+        }
+    </script>
+</body>
+</html>

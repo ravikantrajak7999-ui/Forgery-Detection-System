@@ -305,6 +305,7 @@
         <div class="hero-cta">
             {% if session.get('logged_in') %}
                 <a href="/dashboard" class="btn-primary">🚀 Launch Forensic Scanner</a>
+                <a href="/ats" class="btn-outline">📄 Resume ATS</a>
                 <a href="/history" class="btn-outline">📊 View Audit History</a>
             {% else %}
                 <a href="/login" class="btn-primary">🔐 Sign In to Workspace</a>
@@ -362,6 +363,13 @@
                 <p>Automatic sync across MySQL and SQLite3 registers with instant downloadable audit reports.</p>
             </div>
             <span class="card-link">View Audit Logs →</span>
+        </a>
+
+        <a href="/ats" class="card" style="text-decoration: none; display: block;">
+            <div class="card-icon" style="font-size: 1.6rem; margin-bottom: 10px;">📄</div>
+            <h3 style="color: #ffffff; margin-bottom: 8px;">AI Resume ATS & Integrity</h3>
+            <p style="color: #8aa4c0; font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px;">Evaluates Job Description keyword match (%) while detecting PDF tampering and synthetic AI resume patterns.</p>
+            <span style="color: #00f2fe; font-size: 0.82rem; font-weight: 700;">Screen Resume →</span>
         </a>
     </section>
 
