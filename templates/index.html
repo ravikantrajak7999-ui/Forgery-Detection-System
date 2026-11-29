@@ -174,10 +174,71 @@
             <a href="/history" class="saas-link">📊 Audit History</a>
         </div>
         <div style="display:flex; align-items:center; gap:12px;">
-            <span style="color:#4ef037; font-size:0.8rem; background:rgba(78,240,55,0.1); border:1px solid rgba(78,240,55,0.3); padding:4px 10px; border-radius:15px;">
-                👤 {{ session.get('username', 'Analyst') }} | {{ session.get('typing_rhythm', 'Verified') }}
-            </span>
-            <a href="/logout" style="background:rgba(255,51,51,0.15); border:1px solid #ff3333; color:#ff6666;">🚪 Sign Out</a>
+       <!-- 👤 PROFILE DROPDOWN WITH PHOTO UPLOAD -->
+            <div style="position: relative; display: inline-block;">
+                <button type="button" onclick="toggleProfileMenu()" style="background: #0d1f33; border: 1px solid #00f2fe; color: #ffffff; padding: 5px 14px 5px 6px; border-radius: 25px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem;">
+                    {% if profile and profile[5] %}
+                        <img src="/uploads/{{ profile[5] }}" alt="Avatar" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid #4ef037;">
+                    {% else %}
+                        <span style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #00f2fe, #4facfe); color: #03070c; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem;">
+                            {{ session.get('username', 'U')[0] | upper }}
+                        </span>
+                    {% endif %}
+                    <span>{{ session.get('username', 'Analyst') }}</span>
+                    <span style="color: #00f2fe; font-size: 0.7rem;">▼</span>
+                </button>
+
+                <div id="profileDropdownCard" style="display: none; position: absolute; right: 0; top: 46px; width: 300px; background: #08121e; border: 1px solid #00f2fe; border-radius: 12px; box-shadow: 0 12px 35px rgba(0, 242, 254, 0.25); z-index: 9999; padding: 16px; text-align: left;">
+                    <div style="display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #162a42; padding-bottom: 12px; margin-bottom: 12px;">
+                        {% if profile and profile[5] %}
+                            <img src="/uploads/{{ profile[5] }}" alt="Profile" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #00f2fe;">
+                        {% else %}
+                            <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #00f2fe, #4facfe); color: #03070c; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 900;">
+                                {{ session.get('username', 'U')[0] | upper }}
+                            </div>
+                        {% endif %}
+                        <div>
+                            <div style="color: #ffffff; font-weight: 800; font-size: 1rem;">{{ session.get('username', 'Analyst') }}</div>
+                            <span style="background: rgba(78, 240, 55, 0.15); border: 1px solid #4ef037; color: #4ef037; font-size: 0.68rem; padding: 1px 7px; border-radius: 8px; font-weight: 700;">
+                                {{ session.get('session_role', 'Analyst') }}
+                            </span>
+                        </div>
+                    </div>
+
+                    {% if profile %}
+                    <div id="profileViewMode" style="font-size: 0.8rem; color: #b8cde0; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
+                        <div>📧 <strong>Email:</strong> <span style="color:#fff;">{{ profile[2] }}</span></div>
+                        <div>🆔 <strong>Analyst ID:</strong> <span style="color:#00f2fe;">#{{ profile[0] }}</span></div>
+                        <div>⌨️ <strong>Biometrics:</strong> <span style="color:#4ef037;">{{ session.get('typing_rhythm', 'Verified') }}</span></div>
+                        <div>🔑 <strong>Recovery PIN:</strong> <span style="color:#00f2fe; font-family:monospace;">{{ profile[4] }}</span></div>
+                        
+                        <button type="button" onclick="toggleProfileEdit()" style="margin-top: 6px; background: rgba(0, 242, 254, 0.12); border: 1px solid #00f2fe; color: #00f2fe; padding: 6px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.8rem;">
+                            ✏️ Edit Profile & Photo
+                        </button>
+                    </div>
+
+                    <form id="profileEditForm" method="POST" action="/update_profile" enctype="multipart/form-data" style="display: none; flex-direction: column; gap: 8px; margin-bottom: 14px; font-size: 0.8rem;">
+                        <label style="color:#8aa4c0;">Profile Photo (JPG/PNG):</label>
+                        <input type="file" name="avatar_photo" accept="image/*" style="background:#040b14; border:1px solid #162a42; color:#b8cde0; padding:5px; border-radius:6px; font-size:0.75rem;">
+
+                        <label style="color:#8aa4c0;">Full Name:</label>
+                        <input type="text" name="new_name" value="{{ profile[1] }}" required style="background:#040b14; border:1px solid #162a42; color:#fff; padding:6px 8px; border-radius:6px; outline:none;">
+                        
+                        <label style="color:#8aa4c0;">4-Digit Recovery PIN:</label>
+                        <input type="text" name="new_pin" value="{{ profile[4] }}" maxlength="4" pattern="\d{4}" required style="background:#040b14; border:1px solid #162a42; color:#00f2fe; font-family:monospace; padding:6px 8px; border-radius:6px; outline:none;">
+                        
+                        <div style="display:flex; gap:6px; margin-top:4px;">
+                            <button type="submit" style="flex:1; background:#4ef037; color:#03070c; border:none; padding:6px; border-radius:6px; font-weight:800; cursor:pointer;">Save</button>
+                            <button type="button" onclick="toggleProfileEdit()" style="flex:1; background:#162a42; color:#fff; border:none; padding:6px; border-radius:6px; font-weight:700; cursor:pointer;">Cancel</button>
+                        </div>
+                    </form>
+                    {% endif %}
+
+                    <a href="/logout" style="display: block; text-align: center; background: rgba(255, 51, 51, 0.15); border: 1px solid #ff3333; color: #ff6666; padding: 7px; border-radius: 6px; text-decoration: none; font-weight: 800; font-size: 0.82rem;">
+                        🚪 Sign Out
+                    </a>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -814,6 +875,31 @@
             }, 'image/jpeg', 0.95);
         });
     }
+     function toggleProfileMenu() {
+            var menu = document.getElementById("profileDropdownCard");
+            if (menu) {
+                menu.style.display = (menu.style.display === "none" || menu.style.display === "") ? "block" : "none";
+            }
+        }
+
+        function toggleProfileEdit() {
+            var viewBox = document.getElementById("profileViewMode");
+            var editForm = document.getElementById("profileEditForm");
+            if (editForm.style.display === "none" || editForm.style.display === "") {
+                viewBox.style.display = "none";
+                editForm.style.display = "flex";
+            } else {
+                viewBox.style.display = "flex";
+                editForm.style.display = "none";
+            }
+        }
+
+        window.addEventListener("click", function(e) {
+            if (!e.target.closest("#profileDropdownCard") && !e.target.closest("button[onclick='toggleProfileMenu()']")) {
+                var menu = document.getElementById("profileDropdownCard");
+                if (menu) menu.style.display = "none";
+            }
+        });
 </script>
 </body>
 </html>

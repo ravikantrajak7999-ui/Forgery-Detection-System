@@ -7,7 +7,7 @@ import sqlite3
 from datetime import datetime,timedelta
 from PIL import Image as PILImage
 from PIL.ExifTags import TAGS
-from flask import Flask, render_template, request, redirect, url_for, Response, session, make_response
+from flask import Flask, render_template, request, redirect, url_for, Response, session, make_response, send_from_directory
 import mysql.connector
 import hashlib
 
@@ -25,6 +25,29 @@ template_dir = os.path.join(base_dir, 'templates')
 
 app = Flask(__name__, template_folder=template_dir)
 app.secret_key = 'cyber_secure_secret_node_key'
+
+@app.context_processor
+def inject_global_profile():
+    prof = None
+    pending_cnt = 0
+    try:
+        conn = sqlite3.connect('users_vault.db')
+        try:
+            conn.execute("ALTER TABLE users ADD COLUMN avatar TEXT DEFAULT ''")
+            conn.commit()
+        except Exception:
+            pass
+        cnt = conn.execute("SELECT COUNT(*) FROM help_queries WHERE admin_reply = 'Pending Admin Review'").fetchone()
+        pending_cnt = cnt[0] if cnt else 0
+        if session.get('username'):
+            prof = conn.execute(
+                "SELECT id, full_name, email, role, recovery_pin, avatar FROM users WHERE full_name = ?",
+                (session.get('username'),)
+            ).fetchone()
+        conn.close()
+    except Exception:
+        pass
+    return dict(pending_help_count=pending_cnt, profile=prof)
 
 
 def init_users_db():
@@ -928,8 +951,14 @@ def history():
     h_conn = sqlite3.connect('users_vault.db')
     help_chats = h_conn.execute("SELECT id, timestamp, user_name, question, admin_reply FROM help_queries ORDER BY id DESC").fetchall()
     h_conn.close()
-    return render_template('history.html', scans=scans, users=users, help_chats=help_chats)
-
+    p_conn = sqlite3.connect('users_vault.db')
+    user_profile = p_conn.cursor().execute(
+        "SELECT id, full_name, email, role, recovery_pin FROM users WHERE full_name = ?",
+        (curr_user,)
+    ).fetchone()
+    p_conn.close()
+    return render_template('history.html', scans=scans, users=users, help_chats=help_chats, profile=user_profile)
+    
 @app.route('/delete_user/<int:user_id>', methods=['POST'])
 def delete_user(user_id):
     if not session.get('logged_in') or session.get('session_role') != 'Admin':
@@ -984,6 +1013,45 @@ def reply_help(q_id):
             conn.commit()
             conn.close()
     return redirect(url_for('history'))
+
+@app.route('/update_profile', methods=['POST'])
+def update_profile():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+    new_name = request.form.get('new_name', '').strip()
+    new_pin = request.form.get('new_pin', '').strip()
+    old_name = session.get('username', '')
+    photo = request.files.get('avatar_photo')
+
+    conn = sqlite3.connect('users_vault.db')
+    avatar_filename = None
+
+    if photo and photo.filename:
+        ext = photo.filename.rsplit('.', 1)[-1].lower() if '.' in photo.filename else ''
+        if ext in ['jpg', 'jpeg', 'png', 'webp']:
+            avatar_filename = f"avatar_{int(datetime.now().timestamp())}.{ext}"
+            photo.save(os.path.join(app.config['UPLOAD_FOLDER'], avatar_filename))
+
+    if new_name and len(new_pin) == 4 and new_pin.isdigit():
+        if avatar_filename:
+            conn.execute(
+                "UPDATE users SET full_name = ?, recovery_pin = ?, avatar = ? WHERE full_name = ?",
+                (new_name, new_pin, avatar_filename, old_name)
+            )
+        else:
+            conn.execute(
+                "UPDATE users SET full_name = ?, recovery_pin = ? WHERE full_name = ?",
+                (new_name, new_pin, old_name)
+            )
+        conn.commit()
+        session['username'] = new_name
+
+    conn.close()
+    return redirect(request.referrer or url_for('home'))
+
+@app.route('/uploads/<path:filename>')
+def uploaded_file(filename):
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 @app.route('/logout')
 def logout():
