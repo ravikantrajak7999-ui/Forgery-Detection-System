@@ -5,36 +5,42 @@
     <title>[FORGERY DETECTION SYSTEM-TACTICAL THREAT OPERATIONS ]</title>
     <style>
         :root { 
-            --bg-dark: #010402; --cyber-cyan: #00ffff; --matrix-green: #4ef037; --danger-red: #ff3333; --warning-yellow: #ffcc00;
-            --panel-bg: rgba(2, 10, 5, 0.9); --glass-border: rgba(78, 240, 55, 0.25);
+            --bg-dark: #03070c; 
+            --cyber-cyan: #00f2fe; 
+            --matrix-green: #00f2fe; 
+            --safe-emerald: #10b981;
+            --danger-red: #ff3b3b; 
+            --warning-yellow: #f59e0b;
+            --panel-bg: #08121e; 
+            --glass-border: #162a42;
         }
         body { 
-            background-color: var(--bg-dark); color: #fff; font-family: 'Courier New', monospace; 
+            background-color: var(--bg-dark); color: #e2e8f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             margin: 0; padding: 0; box-sizing: border-box; min-height: 100vh;
-            background-image: linear-gradient(rgba(78, 240, 20, 0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(78, 240, 20, 0.015) 1px, transparent 1px); 
-            background-size: 25px 20px; display: flex; flex-direction: column; align-items: center;
+            background-image: radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.05), transparent 40%),
+                              radial-gradient(circle at 85% 85%, rgba(79, 172, 254, 0.04), transparent 40%);
+            display: flex; flex-direction: column; align-items: center;
         }
         .saas-navbar {
-            width: 100%; background: rgba(4, 12, 18, 0.96); border-bottom: 1px solid rgba(0, 255, 255, 0.25);
-            padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center;
-            box-sizing: border-box; margin-bottom: 1.2rem; font-family: 'Segoe UI', sans-serif;
+            width: 100%; background: rgba(8, 18, 30, 0.96); border-bottom: 1px solid #162a42;
+            padding: 0.85rem 4%; display: flex; justify-content: space-between; align-items: center;
+            box-sizing: border-box; margin-bottom: 1.4rem; backdrop-filter: blur(10px);
         }
-        .saas-navbar a { text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 5px; transition: 0.2s; }
-        .saas-link { color: #94a3b8; }
-        .saas-link:hover, .saas-link.active { color: #00ffff; background: rgba(0, 255, 255, 0.1); }
-        
+        .saas-navbar a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; transition: 0.2s; }
+        .saas-link { color: #8aa4c0; }
+        .saas-link:hover, .saas-link.active { color: #00f2fe; background: rgba(0, 242, 254, 0.12); }
+    
         /* 🚨 माइक्रो-नियॉन लाइट्स का परफेक्ट पोजीशन और कतार फिक्स */
         .led-indicator-container { 
             display: flex !important; 
             gap: 6px !important; 
             position: absolute !important; 
-            top: 1.3rem !important; 
-            right: 4.5rem !important; 
+            top: 3.1rem !important; 
+            right: 1.8rem !important; 
             z-index: 999 !important; 
             width: auto !important; 
-        }
-        
-        /* 💡 आपके पुराने कोड वाला परफेक्ट साइज़ (8px) और डिफ़ॉल्ट हल्की ऑन स्थिति */
+}
+ /* 💡 आपके पुराने कोड वाला परफेक्ट साइज़ (8px) और डिफ़ॉल्ट हल्की ऑन स्थिति */
         .led-light { 
             width: 8px !important; 
             height: 8px !important; 
@@ -55,8 +61,8 @@
             display: flex !important; 
             gap: 8px !important; 
             position: absolute !important; 
-            top: 1.3rem !important; 
-            right: 4.5rem !important; 
+            top: 6.4rem !important; 
+            right: 17.5rem !important; 
             z-index: 999 !important; 
             width: auto !important; 
         }
@@ -101,9 +107,10 @@
             0% { opacity: 0.35; transform: scale(0.95); } 
             100% { opacity: 1; transform: scale(1.05); } 
         }
-        .upload-zone { border: 1px dashed var(--matrix-green); padding: 2rem; text-align: center; background: rgba(0,0,0,0.6); cursor: pointer; border-radius: 2px; }
-        .gateway-btn { width: 100%; padding: 0.85rem; background: #00ffff; color: #000; border: none; font-weight: bold; letter-spacing: 1px; cursor: pointer; font-size: 0.9rem; text-transform: uppercase; font-family: monospace; box-shadow: 0 0 15px rgba(0,255,255,0.2); margin-top: 5px; }
-        .gateway-btn:hover { background: #00cccc; box-shadow: 0 0 25px rgba(0,255,255,0.4); }
+        .upload-zone { border: 1.5px dashed rgba(0, 242, 254, 0.45); padding: 1.8rem; text-align: center; background: #040b14; cursor: pointer; border-radius: 8px; transition: 0.25s; }
+        .upload-zone:hover { border-color: #00f2fe; background: rgba(0, 242, 254, 0.05); }
+        .gateway-btn { width: 100%; padding: 0.85rem; background: linear-gradient(135deg, #00f2fe, #4facfe) !important; color: #03070c !important; border: none; font-weight: 700; letter-spacing: 0.8px; cursor: pointer; font-size: 0.9rem; text-transform: uppercase; border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 242, 254, 0.25); margin-top: 6px; transition: 0.2s; }
+        .gateway-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(0, 242, 254, 0.4); }
         .dual-monitors { display: flex; gap: 1rem; justify-content: center; width: 100%; }
         .monitor-box { flex: 1; text-align: center; }
         .monitor-box span { font-size: 0.75rem; color: var(--matrix-green); display: block; margin-bottom: 0.4rem; font-weight: bold; }
@@ -121,7 +128,7 @@
         .module-sub-panel { border: 1px solid rgba(78, 240, 55, 0.1); padding: 0.85rem; border-radius: 2px; margin-bottom: 1rem; background: rgba(0,0,0,0.5); text-align: left; }
         .module-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: bold; color: #fff; margin-bottom: 0.5rem; }
         .module-tag { font-size: 0.7rem; padding: 1px 6px; border: 1px solid var(--matrix-green); color: var(--matrix-green); }
-        .console-box { font-size: 0.8rem; color: #4ef037; background: #000; border: 1px solid #142e18; padding: 0.6rem; height: 55px; overflow-y: auto; white-space: pre-line; box-shadow: inset 0 0 8px rgba(0,0,0,0.9); }
+       .console-box { font-size: 0.82rem; font-family: 'Consolas', 'Courier New', monospace; color: #4ef037; background: #040b14; border: 1px solid #162a42; border-radius: 6px; padding: 0.7rem; height: 60px; overflow-y: auto; white-space: pre-line; }
    
         /* 🎯 बायां और दायां दोनों कॉलम हर हाल में अगल-बगल (Side-by-Side) और बराबर रखने के लिए */
     .main-container {
@@ -160,7 +167,7 @@
         <line x1="11" y1="20" x2="14" y2="20" stroke="#4ef037" stroke-width="2" stroke-linecap="round"/>
         <line x1="26" y1="20" x2="29" y2="20" stroke="#4ef037" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    <span>FORENSIC <span style="color:#00f2fe;">AI GUARD</span></span>
+   <span>FORENSIC <span style="color:#00f2fe;">AI GUARD</span><span style="background:rgba(78, 240, 55, 0.12); border:1px solid rgba(78, 240, 55, 0.45); color:#4ef037; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px; margin-left:6px; letter-spacing:0.5px; vertical-align:middle;">v2.5 PRO</span></span>
 </a>
             <a href="/" class="saas-link">🏠 Home</a>
             <a href="/dashboard" class="saas-link active">🔍 Scanner Dashboard</a>
@@ -229,15 +236,19 @@
                         <div class="display-feed">
                             <div class="scan-laser"></div>
                             {% if filename %}
-                                {% if is_video %}
-                                    <!-- 🚨 लाइव वीडियो स्ट्रीमिंग फ़ीड - बिना रुकावट लोड होने के लिए स्टाइल और टाइमस्टैम्प सिंक -->
-                                    <video src="/video_file_stream" autoplay muted loop controls playsinline style="width:100%; height:100%; object-fit:contain; border-radius:4px;"></video>
-                                {% else %}
-                                    <img src="data:image/png;base64,{{ file_base_64 }}" style="width:100%; height:100%; object-fit:contain;" alt="Input Image">
-                                {% endif %}
-                            {% else %}
-                                <span style="color:#224422; font-size:0.8rem;">[ AWAITING INPUT STREAM ]</span>
-                            {% endif %}
+    {% if is_video %}
+        <video src="/video_file_stream" autoplay muted loop controls playsinline style="width:100%; height:100%; object-fit:contain; border-radius:4px;"></video>
+    {% elif is_audio %}
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:6px; box-sizing:border-box; background:#030810;">
+            <canvas id="liveAudioWave" width="380" height="145" style="width:100%; height:72%; border-radius:4px; background:#050d18; border:1px solid #162a42;"></canvas>
+           <audio id="forensicAudioPlayer" src="/uploads/{{ filename }}" controls autoplay muted loop style="width:100%; height:36px; outline:none;"></audio>
+           </div>
+    {% else %}
+        <img src="data:image/png;base64,{{ file_base_64 }}" style="width:100%; height:100%; object-fit:contain;" alt="Input Image">
+    {% endif %}
+{% else %}
+    <span style="color:#224422; font-size:0.8rem;">[ AWAITING INPUT STREAM ]</span>
+{% endif %}
                         </div>
                     </div>
                     
@@ -285,6 +296,7 @@
                     <div class="led-light" id="ledYellow" title="Awaiting Feed"></div>
                     <div class="led-light" id="ledGreen" title="System Protected"></div>
                 </div>
+
                 
                 <!-- 🏎‍🟀 🚨 असली घूमती हुई सुई वाला साइबर स्पीडोमीटर गेज 🚨 🏎‍🟀 -->
                 <!-- 🏎‍🟀 🚨 स्पीडोमीटर, 16 मैट्रिक्स लाइट्स और नीचे 3 कड़क फॉरेंसिक डिटेल्स (Metrics Row) 🚨 🏎‍🟀 -->
@@ -433,10 +445,9 @@
                 {% if filename %}
                 <div style="margin-top: 1rem; display:flex; gap:1rem;">
                     <a href="/download-report?file={{ filename }}&score={{ trust_score }}" class="gateway-btn" style="flex:1; text-decoration:none; padding:0.65rem 0; font-size:0.8rem; text-align:center;">EXPORT REPORT</a>
-                    <a href="/wipe-history" class="gateway-btn" style="flex:1; background:var(--danger-red); color:#fff; text-decoration:none; padding:0.65rem 0; font-size:0.8rem; text-align:center;">WIPE HISTORY</a>
+                   <a href="/wipe-history" class="gateway-btn" style="flex:1; background:var(--danger-red); color:#fff; text-decoration:none; padding:0.65rem 0; font-size:0.8rem; text-align:center;">WIPE HISTORY</a>
                 </div>
                 {% endif %}
-            </div>
             
           
     </div>
@@ -503,6 +514,55 @@
             console.log("Speech blocked by browser safety policy.");
             if (isThreat) { playRedAlertAlarm(); }
         }
+    }
+    // 🎵 3. लाइव चलती हुई Audio Waveform + रिजल्ट बोलते समय Audio Auto-Pause इंजन
+    const audioPlayer = document.getElementById('forensicAudioPlayer');
+    const waveCanvas = document.getElementById('liveAudioWave');
+
+    if (audioPlayer && waveCanvas) {
+        const wCtx = waveCanvas.getContext('2d');
+        let wavePhase = 0;
+
+        function drawMovingWave() {
+            wCtx.fillStyle = "#050d18";
+            wCtx.fillRect(0, 0, waveCanvas.width, waveCanvas.height);
+
+            // बीच की बेसलाइन
+            wCtx.strokeStyle = "rgba(0, 242, 254, 0.2)";
+            wCtx.beginPath();
+            wCtx.moveTo(0, waveCanvas.height / 2);
+            wCtx.lineTo(waveCanvas.width, waveCanvas.height / 2);
+            wCtx.stroke();
+
+            // चलती हुई नियॉन साउंड बार्स (जब गाना चल रहा हो तो तेज़ हिलेंगी, रुकने पर शांत रहेंगी)
+            const isPlaying = !audioPlayer.paused && !audioPlayer.ended;
+            const bars = 48;
+            const barWidth = waveCanvas.width / bars;
+
+            for (let i = 0; i < bars; i++) {
+                let amp = isPlaying
+                    ? (Math.sin(i * 0.35 + wavePhase) * 0.5 + 0.5) * (Math.cos(i * 0.2 - wavePhase * 1.4) * 0.5 + 0.5) * 58 + 6
+                    : 4;
+                let x = i * barWidth + 2;
+                let y = (waveCanvas.height / 2) - amp;
+
+                wCtx.fillStyle = isPlaying ? "#00f2fe" : "#23405c";
+                wCtx.fillRect(x, y, barWidth - 3, amp * 2);
+            }
+
+            if (isPlaying) wavePhase += 0.16;
+            requestAnimationFrame(drawMovingWave);
+        }
+        drawMovingWave();
+
+        // 🔇 जैसे ही रिजल्ट की आवाज़ (Speech) शुरू हो, गाना अपने आप रुक (Pause हो) जाए!
+        const origSpeak = speakHacker;
+        speakHacker = function(text, isThreat = false) {
+            if (audioPlayer && !audioPlayer.paused) {
+                audioPlayer.pause();
+            }
+            origSpeak(text, isThreat);
+        };
     }
 
     // 💡 स्थिति A: शुरुआत में (फ्रेश लॉगिन मोड - डिफ़ॉल्ट डार्क मैट्रिक्स थीम)

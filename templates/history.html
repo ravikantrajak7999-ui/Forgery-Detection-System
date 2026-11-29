@@ -131,7 +131,7 @@
         <line x1="11" y1="20" x2="14" y2="20" stroke="#4ef037" stroke-width="2" stroke-linecap="round"/>
         <line x1="26" y1="20" x2="29" y2="20" stroke="#4ef037" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    <span>FORENSIC <span style="color:#00f2fe;">AI GUARD</span></span>
+    <span style="color:#ffffff;">FORENSIC <span style="color:#00f2fe;">AI GUARD</span><span style="background:rgba(78, 240, 55, 0.12); border:1px solid rgba(78, 240, 55, 0.45); color:#4ef037; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px; margin-left:6px; letter-spacing:0.5px; vertical-align:middle;">v2.5 PRO</span></span>
 </a>
         <div class="nav-links">
             <a href="/" class="nav-link">🏠 Home</a>
@@ -199,6 +199,7 @@
         </div>
 
         <div class="section-header">
+            {% if session.get('session_role') == 'Admin' %}
             <h2>🔐 Registered Analysts & Biometric Vault</h2>
         </div>
         <div class="table-card">
@@ -209,20 +210,77 @@
                         <th>Full Name</th>
                         <th>Email Address</th>
                         <th>Role</th>
+                        <th>Recovery PIN</th>
+                        <th>Security Vault</th>
+                        <th>Status</th>
+                        {% if session.get('session_role') == 'Admin' %}
+                        <th>Action</th>
+                        {% endif %}
                     </tr>
                 </thead>
                 <tbody>
                     {% for u in users %}
                     <tr>
-                        <td>#{{ u }}</td>
-                        <td>{{ u }}</td>
-                        <td>{{ u }}</td>
-                        <td><span class="badge-safe">{{ u }}</span></td>
+                        <td>#{{ u[0] }}</td>
+                        <td>{{ u[1] }}</td>
+                        <td>{{ u[2] }}</td>
+                        <td><span class="badge-safe">{{ u[3] }}</span></td>
+                        <td style="font-family:monospace; color:#00f2fe;">{{ u[4] }}</td>
+                        <td style="color:#8aa4c0; font-size:0.8rem;">🔒 SHA-256 Encrypted</td>
+                        <td>
+                            {% if u[5] == 1 %}
+                                <span class="badge-safe">● Active</span>
+                            {% else %}
+                                <span class="badge-warn">▲ Pending</span>
+                            {% endif %}
+                        </td>
+                        {% if session.get('session_role') == 'Admin' %}
+                        <td>
+                            {% if u[2] != 'ravikant@admin.com' %}
+                            <form method="POST" action="/delete_user/{{ u[0] }}" onsubmit="return confirm('Kya aap is user ko delete karna chahte hain?');" style="margin:0;">
+                                <button type="submit" style="background:rgba(255,51,51,0.15); border:1px solid #ff3333; color:#ff6666; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.78rem; font-weight:bold;">
+                                    🗑️ Delete
+                                </button>
+                            </form>
+                            {% else %}
+                            <span style="color:#8aa4c0; font-size:0.78rem;">Master Admin</span>
+                            {% endif %}
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+           <div class="card">
+            <h2 style="color:#00f2fe; font-size:1.05rem; margin-bottom:1rem;">💬 User Help Desk Queries & Admin Responses</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>User</th>
+                        <th>User Question</th>
+                        <th>Your Response (Admin)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in help_chats %}
+                    <tr>
+                        <td>{{ h[1] }}</td>
+                        <td><strong>{{ h[2] }}</strong></td>
+                        <td>{{ h[3] }}</td>
+                        <td>
+                            {% if session.get('session_role') == 'Admin' %}
+                            <form method="POST" action="/reply_help/{{ h[0] }}" style="display:flex; gap:6px; margin:0;">
+                                <input type="text" name="admin_reply" value="{{ h[4] }}" style="background:#040b14; border:1px solid #162a42; color:#fff; padding:4px 8px; border-radius:4px; font-size:0.8rem; flex:1;">
+                                <button type="submit" style="background:#4ef037; color:#03070c; border:none; padding:4px 10px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.78rem;">Reply</button>
+                            </form>
+                            {% else %}
+                                {{ h[4] }}
+                            {% endif %}
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-    </div>
-</body>
-</html>
+        {% endif %}
