@@ -1,6 +1,5 @@
 import os
 import cv2
-import mediapipe as mp
 import base64
 import torch
 import numpy as np
