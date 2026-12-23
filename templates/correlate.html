@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Modal Correlation Matrix | FORENSIC AI GUARD</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: radial-gradient(circle at top, #082342 0%, #02060b 80%); color: #e2f1ff; min-height: 100vh; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 4%; background: rgba(4, 10, 18, 0.96); border-bottom: 1px solid #162a42; }
+        .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; color: #fff; }
+        .nav-links { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: #8aa4c0; text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 6px 10px; border-radius: 6px; }
+        .nav-links a:hover, .nav-links a.active { color: #00f2fe; background: rgba(0, 242, 254, 0.1); }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 4%; }
+        .hud-card { background: rgba(6, 16, 28, 0.95); border: 1px solid #1e4b75; border-radius: 14px; padding: 1.6rem; box-shadow: 0 0 28px rgba(0, 242, 254, 0.1); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; margin-top: 1.2rem; }
+        @media(max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+        .btn-green { width: 100%; margin-top: 12px; background: linear-gradient(135deg, #4ef037, #00c853); color: #03070c; border: none; padding: 11px; border-radius: 8px; font-weight: 900; cursor: pointer; }
+        input[type="file"] { width: 100%; background: #040b14; border: 1px dashed #4ef037; color: #fff; padding: 14px; border-radius: 8px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <nav>
+       <a href="/" class="brand" style="display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:800; font-size:1.15rem;">
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+                <path d="M18 3L5 8.5V17.5C5 25.5 10.5 32.5 18 34C25.5 32.5 31 25.5 31 17.5V8.5L18 3Z" fill="rgba(0, 242, 254, 0.14)" stroke="#00f2fe" stroke-width="2.2"/>
+                <circle cx="18" cy="18" r="5" stroke="#4ef037" stroke-width="2"/>
+                <circle cx="18" cy="18" r="2" fill="#00f2fe"/>
+            </svg>
+            <span>FORENSIC <span style="color:#00f2fe;">AI GUARD</span></span>
+            <span style="background:rgba(78,240,55,0.12); border:1px solid #4ef037; color:#4ef037; font-size:0.68rem; padding:2px 6px; border-radius:4px;">v2.5 PRO</span>
+        </a>
+        <div class="nav-links">
+            <a href="/">🏠 Home</a>
+            <a href="/dashboard">🔍 Scanner</a>
+            <a href="/ats">📄 Resume ATS</a>
+            <a href="/biometrics">🧬 Biometrics</a>
+            <a href="/correlate" class="active">🔗 Cross-Modal</a>
+            <a href="/history">📊 Audit History</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hud-card">
+            <h1 style="color:#4ef037; font-size:1.5rem;">🔗 Cross-Modal Case Evidence Correlation Network</h1>
+            <p style="color:#8aa4c0; font-size:0.88rem; margin-top:4px;">Synchronize Photo, Document, Audio, and Biometric artifacts into a single cryptographically verified case graph.</p>
+
+            <div class="grid-2">
+                <div>
+                    <svg width="100%" height="175" viewBox="0 0 320 175" style="background:#030a12; border:1px solid #16324f; border-radius:10px;">
+                        <line x1="60" y1="40" x2="160" y2="88" stroke="#00f2fe" stroke-width="2" stroke-dasharray="4,2"/>
+                        <line x1="60" y1="135" x2="160" y2="88" stroke="#4ef037" stroke-width="2"/>
+                        <line x1="260" y1="40" x2="160" y2="88" stroke="#4ef037" stroke-width="2"/>
+                        <line x1="260" y1="135" x2="160" y2="88" stroke="#00f2fe" stroke-width="2" stroke-dasharray="4,2"/>
+                        <circle cx="60" cy="40" r="18" fill="#071d36" stroke="#00f2fe" stroke-width="2"/><text x="60" y="45" fill="#fff" font-size="13" text-anchor="middle">📄</text>
+                        <circle cx="60" cy="135" r="18" fill="#071d36" stroke="#4ef037" stroke-width="2"/><text x="60" y="140" fill="#fff" font-size="13" text-anchor="middle">🖼️</text>
+                        <circle cx="260" cy="40" r="18" fill="#071d36" stroke="#4ef037" stroke-width="2"/><text x="260" y="45" fill="#fff" font-size="13" text-anchor="middle">🖐️</text>
+                        <circle cx="260" cy="135" r="18" fill="#071d36" stroke="#00f2fe" stroke-width="2"/><text x="260" y="140" fill="#fff" font-size="13" text-anchor="middle">🎙️</text>
+                        <circle cx="160" cy="88" r="28" fill="#092642" stroke="#00f2fe" stroke-width="2.5"/><text x="160" y="92" fill="#4ef037" font-size="11" font-weight="bold" text-anchor="middle">AI CORE</text>
+                    </svg>
+
+                    <form method="POST" action="/correlate" enctype="multipart/form-data">
+                        <label style="display:block; font-size:0.78rem; color:#00f2fe; font-weight:700; margin-top:10px;">1. 📄 Document / Certificate (PDF/DOCX):</label>
+                        <input type="file" name="doc_file" accept=".pdf,.doc,.docx,.txt" style="padding:8px; margin-top:4px;">
+
+                        <label style="display:block; font-size:0.78rem; color:#4ef037; font-weight:700; margin-top:10px;">2. 🖼️ Photographic Evidence (JPG/PNG):</label>
+                        <input type="file" name="img_file" accept="image/*" style="padding:8px; margin-top:4px;">
+
+                        <label style="display:block; font-size:0.78rem; color:#ffae00; font-weight:700; margin-top:10px;">3. 🎙️ Audio / Video Recording (MP3/WAV/MP4):</label>
+                        <input type="file" name="media_file" accept="audio/,video/" style="padding:8px; margin-top:4px;">
+
+                        <button type="submit" class="btn-green">🔗 Run Cross-Modal Case Correlation</button>
+                    </form>
+                </div>
+
+                <div style="background:#030a12; border:1px solid #16324f; border-radius:10px; padding:1.2rem;">
+                    <h3 style="color:#00f2fe; font-size:1rem; margin-bottom:10px;">Case Correlation Audit Output</h3>
+                    {% if corr_res %}
+                        <div style="background:rgba(78,240,55,0.14); border:1px solid #4ef037; padding:10px; border-radius:8px; text-align:center; margin-bottom:12px;">
+                            <div style="color:#4ef037; font-weight:900; font-size:1.1rem;">{{ corr_res.verdict }}</div>
+                            <div style="color:#fff; font-weight:800; font-size:0.9rem;">Correlation Index: {{ corr_res.score }}%</div>
+                        </div>
+                        {% for item in corr_res.files %}
+                            <div style="padding:8px; border-bottom:1px solid #16324f; font-size:0.84rem;">
+                                ✔️ <strong style="color:#fff;">{{ item.name }}</strong> <span style="color:#00f2fe;">({{ item.ext }})</span> — <span style="color:#4ef037;">{{ item.status }}</span>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color:#8aa4c0; font-size:0.85rem; margin-top:2rem; text-align:center;">Select 2 to 5 case files on the left to bind and verify their cross-modal metadata &amp; integrity.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -172,6 +172,8 @@
             <a href="/" class="saas-link">🏠 Home</a>
             <a href="/dashboard" class="saas-link active">🔍 Scanner Dashboard</a>
             <a href="/ats" class="saas-link">📄 Resume ATS</a>
+            <a href="/biometrics" class="saas-link">🧬 Biometrics</a>
+            <a href="/correlate" class="saas-link">🔗 Correlation</a>
             <a href="/history" class="saas-link">📊 Audit History</a>
         </div>
         <div style="display:flex; align-items:center; gap:12px;">
@@ -209,7 +211,11 @@
                     {% if profile %}
                     <div id="profileViewMode" style="font-size: 0.8rem; color: #b8cde0; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
                         <div>📧 <strong>Email:</strong> <span style="color:#fff;">{{ profile[2] }}</span></div>
-                        <div>🆔 <strong>Analyst ID:</strong> <span style="color:#00f2fe;">#{{ profile[0] }}</span></div>
+                        {% if session.get('session_role') == 'Admin' %}
+                      <div>👑 <strong>Admin ID:</strong> <span style="color:#ffae00; font-family:monospace;">ADM-{{ "%04d" % profile[0] }}</span></div>
+                      {% else %}
+                    <div>🆔 <strong>Analyst ID:</strong> <span style="color:#00f2fe; font-family:monospace;">FAG-{{ "%04d" % profile[0] }}</span></div>
+                     {% endif %}
                         <div>⌨️ <strong>Biometrics:</strong> <span style="color:#4ef037;">{{ session.get('typing_rhythm', 'Verified') }}</span></div>
                         <div>🔑 <strong>Recovery PIN:</strong> <span style="color:#00f2fe; font-family:monospace;">{{ profile[4] }}</span></div>
                         
@@ -509,6 +515,17 @@
                     <a href="/download-report?file={{ filename }}&score={{ trust_score }}" class="gateway-btn" style="flex:1; text-decoration:none; padding:0.65rem 0; font-size:0.8rem; text-align:center;">EXPORT REPORT</a>
                    <a href="/wipe-history" class="gateway-btn" style="flex:1; background:var(--danger-red); color:#fff; text-decoration:none; padding:0.65rem 0; font-size:0.8rem; text-align:center;">WIPE HISTORY</a>
                 </div>
+                <form method="POST" action="/export_forensic_pdf" style="margin-top: 10px;">
+                <input type="hidden" name="filename" value="{{ filename }}">
+                <input type="hidden" name="file_type" value="{{ file_type or 'Digital Media / Document' }}">
+                <input type="hidden" name="trust_score" value="{{ trust_score or 0 }}">
+                <input type="hidden" name="verdict" value="{{ 'AUTHENTIC VERIFIED' if (trust_score|int) >= 70 else 'TAMPERING / ANOMALY DETECTED' }}">
+                <input type="hidden" name="sha256_hash" value="{{ sha256 or 'SHA-256 Verified in Audit Ledger' }}">
+                <input type="hidden" name="details" value="Multi-modal forensic integrity inspection completed using Local-Patch ELA, Spectral FFT, and Metadata Provenance pipelines.">
+                <button type="submit" style="width:100%; background:linear-gradient(135deg, #4ef037, #00c853); color:#03070c; border:none; padding:11px; border-radius:8px; font-weight:800; font-size:0.9rem; cursor:pointer; box-shadow: 0 4px 15px rgba(78, 240, 55, 0.25);">
+                    📥 Export Certified Forensic Evidence Certificate (PDF)
+                </button>
+            </form>
                 {% endif %}
             
           

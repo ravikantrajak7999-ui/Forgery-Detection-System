@@ -136,7 +136,9 @@
         <div class="nav-links">
             <a href="/" class="nav-link">🏠 Home</a>
             <a href="/dashboard" class="nav-link">🔍 Scanner Dashboard</a>
-            <a href="/ats" class="saas-link">📄 Resume ATS</a>
+            <a href="/ats" class="nav-link">📄 Resume ATS</a>
+            <a href="/biometrics" class="nav-link">🧬 Biometrics</a>
+            <a href="/correlate" class="nav-link">🔗 Correlation</a>
             <a href="/history" class="nav-link active">📊 Audit History</a>
         </div>
         <div class="user-controls">
@@ -174,7 +176,11 @@
                     {% if profile %}
                     <div id="profileViewMode" style="font-size: 0.8rem; color: #b8cde0; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
                         <div>📧 <strong>Email:</strong> <span style="color:#fff;">{{ profile[2] }}</span></div>
-                        <div>🆔 <strong>Analyst ID:</strong> <span style="color:#00f2fe;">#{{ profile[0] }}</span></div>
+                       {% if session.get('session_role') == 'Admin' %}
+                       <div>👑 <strong>Admin ID:</strong> <span style="color:#ffae00; font-family:monospace;">ADM-{{ "%04d" % profile[0] }}</span></div>
+                      {% else %}
+                     <div>🆔 <strong>Analyst ID:</strong> <span style="color:#00f2fe; font-family:monospace;">FAG-{{ "%04d" % profile[0] }}</span></div>
+                         {% endif %}
                         <div>⌨️ <strong>Biometrics:</strong> <span style="color:#4ef037;">{{ session.get('typing_rhythm', 'Verified') }}</span></div>
                         <div>🔑 <strong>Recovery PIN:</strong> <span style="color:#00f2fe; font-family:monospace;">{{ profile[4] }}</span></div>
                         

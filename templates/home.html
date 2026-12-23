@@ -211,7 +211,9 @@
         <div class="nav-actions">
             {% if session.get('logged_in') %}
                <a href="/dashboard" class="btn-primary">Dashboard →</a>
-
+               <a href="/ats" style="color:#00f2fe; text-decoration:none; font-weight:700; font-size:0.88rem; margin-left:6px;">📄 Resume ATS</a>
+            <a href="/biometrics" style="color:#4ef037; text-decoration:none; font-weight:700; font-size:0.88rem; margin-left:6px;">🧬 Biometrics</a>
+             <a href="/correlate" style="color:#00f2fe; text-decoration:none; font-weight:700; font-size:0.88rem; margin-left:6px;">🔗 Correlation</a>
             <!-- 👤 PROFILE DROPDOWN WITH PHOTO UPLOAD -->
             <div style="position: relative; display: inline-block;">
                 <button type="button" onclick="toggleProfileMenu()" style="background: #0d1f33; border: 1px solid #00f2fe; color: #ffffff; padding: 5px 14px 5px 6px; border-radius: 25px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem;">
@@ -246,7 +248,11 @@
                     {% if profile %}
                     <div id="profileViewMode" style="font-size: 0.8rem; color: #b8cde0; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
                         <div>📧 <strong>Email:</strong> <span style="color:#fff;">{{ profile[2] }}</span></div>
-                        <div>🆔 <strong>Analyst ID:</strong> <span style="color:#00f2fe;">#{{ profile[0] }}</span></div>
+                        {% if session.get('session_role') == 'Admin' %}
+                        <div>👑 <strong>Admin ID:</strong> <span style="color:#ffae00; font-family:monospace;">ADM-{{ "%04d" % profile[0] }}</span></div>
+                         {% else %}
+                         <div>🆔 <strong>Analyst ID:</strong> <span style="color:#00f2fe; font-family:monospace;">FAG-{{ "%04d" % profile[0] }}</span></div>
+                         {% endif %}
                         <div>⌨️ <strong>Biometrics:</strong> <span style="color:#4ef037;">{{ session.get('typing_rhythm', 'Verified') }}</span></div>
                         <div>🔑 <strong>Recovery PIN:</strong> <span style="color:#00f2fe; font-family:monospace;">{{ profile[4] }}</span></div>
                         
@@ -370,6 +376,13 @@
             <h3 style="color: #ffffff; margin-bottom: 8px;">AI Resume ATS & Integrity</h3>
             <p style="color: #8aa4c0; font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px;">Evaluates Job Description keyword match (%) while detecting PDF tampering and synthetic AI resume patterns.</p>
             <span style="color: #00f2fe; font-size: 0.82rem; font-weight: 700;">Screen Resume →</span>
+        </a>
+
+        <a href="/biometrics" class="card" style="text-decoration: none; display: block;">
+            <div class="card-icon" style="font-size: 1.6rem; margin-bottom: 10px;">🧬</div>
+            <h3 style="color: #ffffff; margin-bottom: 8px;">Biometric Match &amp; Correlation</h3>
+            <p style="color: #8aa4c0; font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px;">Verifies Face &amp; Fingerprint identity similarity (ORB Keypoints) alongside multi-file Cross-Modal Case Correlation.</p>
+            <span style="color: #4ef037; font-size: 0.82rem; font-weight: 700;">Open Biometric Lab →</span>
         </a>
     </section>
 

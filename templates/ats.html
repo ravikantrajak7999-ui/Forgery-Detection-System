@@ -38,13 +38,21 @@
 </head>
 <body>
     <nav>
-        <a href="/" class="brand">
-            <span style="color:#ffffff;">FORENSIC <span style="color:#00f2fe;">AI GUARD</span><span style="background:rgba(78, 240, 55, 0.12); border:1px solid rgba(78, 240, 55, 0.45); color:#4ef037; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px; margin-left:6px;">v2.5 PRO</span></span>
+       <a href="/" class="brand" style="display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:800; font-size:1.15rem;">
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+                <path d="M18 3L5 8.5V17.5C5 25.5 10.5 32.5 18 34C25.5 32.5 31 25.5 31 17.5V8.5L18 3Z" fill="rgba(0, 242, 254, 0.14)" stroke="#00f2fe" stroke-width="2.2"/>
+                <circle cx="18" cy="18" r="5" stroke="#4ef037" stroke-width="2"/>
+                <circle cx="18" cy="18" r="2" fill="#00f2fe"/>
+            </svg>
+            <span>FORENSIC <span style="color:#00f2fe;">AI GUARD</span></span>
+            <span style="background:rgba(78,240,55,0.12); border:1px solid #4ef037; color:#4ef037; font-size:0.68rem; padding:2px 6px; border-radius:4px;">v2.5 PRO</span>
         </a>
         <div class="nav-links">
             <a href="/">🏠 Home</a>
             <a href="/dashboard">🔍 Scanner Dashboard</a>
             <a href="/ats" class="active">📄 Resume ATS</a>
+            <a href="/biometrics">🧬 Biometrics</a>
+            <a href="/correlate">🔗 Correlation</a>
             <a href="/history">📊 Audit History</a>
         </div>
     </nav>
@@ -116,6 +124,19 @@
                             <span style="color:#4ef037; font-size:0.8rem;">All target keywords covered!</span>
                         {% endfor %}
                     </div>
+                    <!-- 📥 EXPORT PDF REPORT BUTTON -->
+                    <form method="POST" action="/export_ats_pdf" style="margin-top: 1.4rem;">
+                        <input type="hidden" name="filename" value="{{ result.filename }}">
+                        <input type="hidden" name="ats_score" value="{{ result.ats_score }}">
+                        <input type="hidden" name="word_count" value="{{ result.word_count }}">
+                        <input type="hidden" name="forensic_status" value="{{ result.forensic_status }}">
+                        <input type="hidden" name="forensic_note" value="{{ result.forensic_note }}">
+                        <input type="hidden" name="matched" value="{{ result.matched | join(', ') }}">
+                        <input type="hidden" name="missing" value="{{ result.missing | join(', ') }}">
+                        <button type="submit" style="width:100%; background:linear-gradient(135deg, #4ef037, #00c853); color:#03070c; border:none; padding:11px; border-radius:8px; font-weight:800; font-size:0.9rem; cursor:pointer; box-shadow: 0 4px 15px rgba(78, 240, 55, 0.25);">
+                            📥 Export Certified ATS & Forensic Report (PDF)
+                        </button>
+                    </form>
                 {% else %}
                     <div style="text-align:center; padding:3rem 1rem; color:#8aa4c0;">
                         <div style="font-size:2.5rem; margin-bottom:0.6rem;">📑</div>
